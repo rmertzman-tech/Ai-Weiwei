@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRF Synthesizer (Ai Weiwei Demo)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 p-4 md:p-8">
+
+    <div id="app" class="w-full max-w-7xl mx-auto">
+        
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold">PRF Synthesizer (Ai Weiwei Demo)</h1>
+            <p class="text-gray-600 mt-2">This is a pre-populated example to demonstrate the potential of the PRF analysis.</p>
+        </div>
+
+        <!-- Main Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column: Info -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="card p-6">
+                    <h2 class="text-xl font-bold mb-4">About This Demo</h2>
+                    <p class="text-gray-700 mb-4">The text in these boxes has been pre-filled with reflections from the perspective of Ai Weiwei, based on his art, writings, and life.</p>
+                    <p class="text-gray-700">Notice how his reflections connect his personal history, his artistic practice, and his political activism into a single, coherent framework. This is the level of detail to aim for in your own work.</p>
+                </div>
+                 <div class="card p-6">
+                    <h2 class="text-xl font-bold mb-4">Your Task</h2>
+                    <p class="text-gray-700">Read through these reflections and the sample synthesis. Then, read the AI's feedback to see how it identifies themes and asks deeper questions. Use this as a model for your own PRF project.</p>
+                </div>
+            </div>
+
+            <!-- Right Column: Synthesis & Analysis -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="card p-6">
+                    <h2 class="text-xl font-bold mb-4">Review of Pre-populated Data</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 h-[400px] overflow-y-auto p-2 bg-gray-50 rounded-lg">
+                        <textarea id="beliefs-display" class="w-full h-full p-2 border rounded-md bg-white" readonly></textarea>
+                        <textarea id="rules-display" class="w-full h-full p-2 border rounded-md bg-white" readonly></textarea>
+                        <textarea id="ontology-display" class="w-full h-full p-2 border rounded-md bg-white" readonly></textarea>
+                        <textarea id="authenticity-display" class="w-full h-full p-2 border rounded-md bg-white" readonly></textarea>
+                        <textarea id="assembly_history-display" class="w-full h-full p-2 border rounded-md bg-white" readonly></textarea>
+                        <textarea id="future_pull-display" class="w-full h-full p-2 border rounded-md bg-white" readonly></textarea>
+                    </div>
+                </div>
+                <div class="card p-6">
+                    <h2 class="text-xl font-bold mb-4">Sample Synthesis</h2>
+                    <textarea id="synthesis-input" class="w-full h-80 p-3 border border-gray-300 rounded-lg" readonly></textarea>
+                    
+                    <div id="ai-analysis-card" class="mt-6">
+                        <h3 class="font-semibold mb-2 text-indigo-700 text-xl">Sample AI Analysis & Feedback</h3>
+                        <div id="ai-analysis-display" class="w-full min-h-[100px] p-3 bg-gray-50 border rounded-lg whitespace-pre-wrap"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const displays = {
+                beliefs: document.getElementById('beliefs-display'),
+                rules: document.getElementById('rules-display'),
+                ontology: document.getElementById('ontology-display'),
+                authenticity: document.getElementById('authenticity-display'),
+                assembly_history: document.getElementById('assembly_history-display'),
+                future_pull: document.getElementById('future_pull-display'),
+                synthesis: document.getElementById('synthesis-input'),
+                ai: document.getElementById('ai-analysis-display'),
+            };
+
+            const demoData = {
+                beliefs: `(General)\nMy core belief is that freedom of expression is not a privilege, but a fundamental human right, as essential as air. Without it, a person, and a society, cannot be truly alive. I believe that an individual's conscience is the ultimate authority, and that truth, no matter how inconvenient, must be pursued and spoken.\n\n(Specific Challenge: The Sichuan Earthquake Cover-up)\nMy belief was that the state's narrative was a lie designed to hide its corruption. They claimed the schools collapsed due to the earthquake, but I believed they collapsed because of shoddy, corrupt construction. My central belief was that the name of every child who died deserved to be known and remembered. To allow them to be forgotten was to participate in the government's crime.`,
+                rules: `(General)\nA primary rule I live by is to question authority, always. Power, especially unchecked state power, must be challenged. Another rule is to use my art as a weapon for truth. An artwork is not just an object for a museum; it is a tool for social and political change. I must be a voice for the voiceless.\n\n(Specific Challenge: The Sichuan Earthquake Cover-up)\nMy rule was to use the internet and social media to bypass state censorship. The government controlled the newspapers and television, but I could use my blog and Twitter to create a new public space. The rule was simple: collect the names of the dead children, one by one, and publish them for the world to see. This act of simple documentation became an act of defiance.`,
+                ontology: `(General)\nThe most real things in the world are individual human lives. States, ideologies, and political slogans are abstract and often dangerous fictions. The suffering of a single person is more real and more important than any national grand project. My art often uses massive quantities of individual objects—like sunflower seeds or backpacks—to make this point: the power is in the multitude of individual stories, not the singular voice of the state.\n\n(Specific Challenge: The Sichuan Earthquake Cover-up)\nThe government's reality was a story of national tragedy and heroic rescue. My reality was a list of 5,212 names. They saw statistics; I saw individual children who would never grow up. The most real 'thing' in this situation was the truth that the government was trying to erase. My job was to make that truth a permanent, undeniable object.`,
+                authenticity: `(General)\nI am an artist, but I am also a citizen. For me, these two roles are inseparable. I feel most authentic when my art is a direct and honest response to the world I live in. To make beautiful objects that ignore the injustices around me would be the highest form of inauthenticity. My life and my art must be one and the same.\n\n(Specific Challenge: The Sichuan Earthquake Cover-up)\nI faced immense pressure to be a 'good' artist who did not cause trouble for the state. The 'mask' I refused to wear was that of the silent, compliant cultural figure. The cost of my authenticity was a brutal police beating, constant surveillance, and eventually, 81 days in secret detention. But the cost of silence would have been my soul. My freedom began when I overcame my fear.`,
+                assembly_history: `My assembly history is defined by my father, the poet Ai Qing, being exiled to a labor camp during the Cultural Revolution. I grew up seeing the cruelty of the state firsthand. This experience did not break me; it forged my identity as a dissident. Later, living in New York in the 1980s, I was exposed to a world of artistic and personal freedom that gave me the tools and the perspective to challenge the system I had grown up in. My history is a synthesis of Eastern oppression and Western freedom.`,
+                future_pull: `My 'future pull' is a vision of a China where citizens can speak freely without fear, where the government is accountable to the people, and where truth is valued over propaganda. The capability I seek to build is a global network of communication that can bypass authoritarian control. My legacy is not in my sculptures, but in the idea that a single individual, armed with the truth and a Twitter account, can challenge a superpower.`,
+                synthesis: `My Personal Reality Framework is built on the ontological conviction that the individual is the ultimate reality and that freedom of expression is the ultimate right. This belief, forged in my 'assembly history' of exile and dissidence, gives rise to a simple but powerful rule: speak truth to power, always. My art is not separate from this rule; it is the primary tool I use to execute it.\n\nThis framework made a direct confrontation with the Chinese state inevitable, particularly over the Sichuan earthquake cover-up. To be authentic, I had to use my platform to expose the state's lies, even when it led to beatings and imprisonment. My 'future pull'—a vision of a free and open China—is what makes these present risks meaningful. My synthesis is that art and activism are not separate choices; for me, they are the same act. My life's work is an attempt to use creative expression to break through the walls of censorship and create a space where the truth can be heard.`,
+                ai: `Thank you for these incredibly powerful and coherent reflections. Your framework demonstrates an unwavering commitment to your principles, forged through immense personal and political struggle.\n\n**Key Themes:**\n1.  **The Individual vs. The State:** A central theme is your ontological focus on the absolute value of the individual life in the face of abstract state power. This is the moral and philosophical core of your entire framework.\n2.  **Art as Activism:** You do not see art as a decorative object, but as a primary tool for political and social change. Your authenticity is defined by the complete integration of your artistic practice and your role as a citizen and dissident.\n3.  **Truth Through Documentation:** Your framework is grounded in a powerful rule: that the simple, persistent documentation of facts (like the names of the dead children) can be the most powerful weapon against an authoritarian narrative built on lies and erasure.\n\n**Potential Tensions:**\n- Your framework is built on a strategy of direct, public confrontation with a powerful authoritarian state. How do you measure the effectiveness of this approach when the state often responds with greater repression, potentially endangering you and your followers? Is there a tension between the need to speak truth and the pragmatic need for safety and survival?\n\n**A Question for Deeper Synthesis:**\n- You successfully integrated your experience of 'Eastern oppression and Western freedom.' Given that the internet is now a global battleground between these two forces, what can your life's synthesis teach us about how individuals everywhere can use digital tools to fight for truth and accountability in an age of widespread disinformation?`
+            };
+
+            Object.keys(displays).forEach(key => {
+                if (demoData[key]) {
+                    displays[key].value = demoData[key];
+                    displays[key].textContent = demoData[key];
+                }
+            });
+        });
+    </script>
+</body>
+</html>
